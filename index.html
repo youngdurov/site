@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>YoundDurov</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --bg: #040404;
+  --red: #7a0c0c;
+  --red-glow: #b11212;
+  --text: #e5e5e5;
+  --muted: #8e8e8e;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Inter', sans-serif;
+}
+
+body {
+  background: linear-gradient(180deg, #080808, #040404);
+  color: var(--text);
+}
+
+/* LAYOUT */
+.wrapper {
+  max-width: 520px;
+  margin: auto;
+  padding: 40px 18px 80px;
+}
+
+/* HERO */
+.hero {
+  min-height: 90vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.hero h1 {
+  font-weight: 300;
+  font-size: 46px;
+  letter-spacing: 2px;
+}
+
+.hero span {
+  color: var(--red);
+  text-shadow: 0 0 12px rgba(177,18,18,.5);
+}
+
+.hero p {
+  margin-top: 18px;
+  font-weight: 300;
+  line-height: 1.8;
+  color: var(--muted);
+}
+
+.btn {
+  margin-top: 32px;
+  padding: 14px 0;
+  text-align: center;
+  border: 1px solid var(--red);
+  border-radius: 14px;
+  color: var(--text);
+  text-decoration: none;
+  font-weight: 300;
+}
+
+.btn:active {
+  background: var(--red);
+}
+
+/* SECTIONS */
+section {
+  margin-top: 90px;
+}
+
+h2 {
+  font-weight: 300;
+  color: var(--red);
+  margin-bottom: 30px;
+  letter-spacing: 1px;
+}
+
+/* CARDS */
+.card {
+  background: linear-gradient(180deg, #0b0b0b, #060606);
+  border: 1px solid rgba(122,12,12,.25);
+  border-radius: 18px;
+  padding: 26px;
+  margin-bottom: 26px;
+}
+
+/* TEXT */
+.card h3 {
+  color: var(--red-glow);
+  font-weight: 400;
+  margin-bottom: 12px;
+}
+
+.card p {
+  font-weight: 300;
+  font-size: 15px;
+  line-height: 1.8;
+  color: var(--muted);
+}
+
+/* SCROLL ANIMATION */
+.reveal {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: 1s ease;
+}
+
+.reveal.active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* FOOTER */
+footer {
+  margin-top: 100px;
+  text-align: center;
+  font-weight: 300;
+  font-size: 14px;
+  color: var(--muted);
+  border-top: 1px solid rgba(122,12,12,.2);
+  padding-top: 30px;
+}
+</style>
+</head>
+<body>
+
+<div class="wrapper">
+
+  <!-- HERO -->
+  <div class="hero reveal">
+    <h1>Young<span>Durov</span></h1>
+    <p>
+      OSINT-специалист и оператор Telegram-инфраструктуры.  
+      Физические аккаунты, приватность и стабильная цифровая работа.
+    </p>
+    <a href="https://t.me/ktpallu" class="btn">Telegram</a>
+  </div>
+
+  <!-- PHYSICAL ACCOUNTS -->
+  <section>
+    <h2 class="reveal">Физические аккаунты</h2>
+
+    <div class="card reveal">
+      <h3>Что это</h3>
+      <p>
+        Физические Telegram-аккаунты, зарегистрированные
+        на реальные SIM-карты и реальные устройства.
+        Без эмуляторов и виртуальных номеров.
+      </p>
+    </div>
+
+    <div class="card reveal">
+      <h3>🇨🇿 +420 Физ | 5$</h3>
+      <p>
+        Чешские SIM-карты (+420).  
+        Европейская регистрация, чистая история,
+        минимальный риск ограничений.
+      </p>
+    </div>
+
+    <div class="card reveal">
+      <h3>Преимущества</h3>
+      <p>
+        Долгий срок жизни, высокий уровень доверия,
+        подходит для каналов, чатов и системной работы.
+      </p>
+    </div>
+
+    <div class="card reveal">
+      <h3>Подход</h3>
+      <p>
+        Аккаунты не массовые.  
+        Ориентир на тех, кто понимает OPSEC
+        и ценит стабильность.
+      </p>
+    </div>
+  </section>
+
+  <!-- OSINT -->
+  <section>
+    <h2 class="reveal">OSINT</h2>
+
+    <div class="card reveal">
+      <p>
+        Поиск и анализ информации по открытым источникам,
+        Telegram, цифровым следам и связям | 2$.
+      </p>
+    </div>
+
+    <div class="card reveal">
+      <p>
+        Работа с приватностью, ошибками пользователей
+        и моделями поведения в сети.
+      </p>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="reveal">
+    © 2026 YoungDurov  
+    <br>
+    <a href="https://t.me/ktpallu" style="color:var(--red)">Telegram</a>
+  </footer>
+
+</div>
+
+<!-- SCROLL SCRIPT -->
+<script>
+const reveals = document.querySelectorAll('.reveal');
+
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('active');
+    }
+  });
+}, { threshold: 0.15 });
+
+reveals.forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
